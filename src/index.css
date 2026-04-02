@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Brand Colors */
+  --color-primary: #ba9eff;
+  --color-primary-dim: #8455ef;
+  --color-secondary: #ec63ff;
+  --color-tertiary: #ff716a;
+
+  /* Surface Hierarchy */
+  --color-surface: #0e0e10;
+  --color-surface-container-low: #131315;
+  --color-surface-container: #19191c;
+  --color-surface-container-high: #1f1f22;
+  --color-surface-container-highest: #262528;
+
+  /* Typography & Interaction */
+  --color-on-surface: #f9f5f8;
+  --color-on-surface-variant: #adaaad;
+  --color-outline-variant: #48474a;
+
+  /* Fonts */
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-inter antialiased;
+  }
+
+  /* Global Headline Refinement per DESIGN.md */
+  h1, h2, h3, h4 {
+    @apply tracking-[-0.02em];
+  }
+
+  /* Spec backdrop-blur enhancements */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-outline-variant/15;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-container-highest rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/20;
+  }
+}
